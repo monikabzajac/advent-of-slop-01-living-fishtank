@@ -1,4 +1,5 @@
 import './style.css';
+import { paintFish, paintJelly } from './creatures';
 
 const app = document.querySelector<HTMLElement>('#app');
 if (!app) throw new Error('Missing aquarium mount');
@@ -146,22 +147,6 @@ function drawPlants() {
     }
   }
 }
-function drawJelly(x: number, y: number, size: number, hue: number, phase: number) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(time * .3 + phase) * .16);
-  const pulse = 1 + Math.sin(time * 1.7 + phase) * .07; ctx.scale(pulse, 1 / pulse);
-  ctx.shadowColor = color(hue); ctx.shadowBlur = 12; ctx.strokeStyle = color(hue, .5); ctx.lineWidth = 1;
-  const gradient = ctx.createRadialGradient(0, -size * .3, 0, 0, 0, size);
-  gradient.addColorStop(0, color(hue, .16)); gradient.addColorStop(1, color(hue, .015)); ctx.fillStyle = gradient;
-  ctx.beginPath(); ctx.moveTo(-size, 0);
-  ctx.bezierCurveTo(-size, -size * 1.3, size, -size * 1.3, size, 0);
-  ctx.quadraticCurveTo(0, -size * .25, -size, 0); ctx.fill(); ctx.stroke();
-  for (let t = -3; t <= 3; t++) {
-    ctx.beginPath(); ctx.moveTo(t * size / 4, -1);
-    for (let j = 1; j <= 30; j++) ctx.lineTo(t * size / 4 + Math.sin(j * .17 - time * 1.4 + t) * j * .2, j * size * .08);
-    ctx.strokeStyle = color(hue + t * 9, .25); ctx.stroke();
-  }
-  ctx.restore();
-}
 function drawFish(f: Fish, index: number, dt: number) {
   const c = center(), r = radius(), a = f.phase + time * f.speed;
   const orbitX = Math.min(r * 1.7, width * (width < 700 ? .4 : .29)) * f.orbit / 1.65;
@@ -194,43 +179,9 @@ function drawFish(f: Fish, index: number, dt: number) {
   }
   ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.angle);
   const s = f.size * (width < 700 ? .7 : 1); ctx.scale(s, s);
-  const wiggle = Math.sin(time * 6 + f.phase) * .12, belly = f.kind === 1 ? .57 : .35;
-  ctx.lineWidth = .025; ctx.shadowColor = color(hue); ctx.shadowBlur = 12;
-  ctx.beginPath(); ctx.moveTo(-.65, 0);
-  ctx.bezierCurveTo(-1, -.15, -1.15, -.62 + wiggle, -1.5, -.57 + wiggle);
-  ctx.quadraticCurveTo(-1.3, wiggle, -1.5, .57 + wiggle);
-  ctx.bezierCurveTo(-1.1, .5 + wiggle, -1, .15, -.65, 0);
-  ctx.fillStyle = color(hue, .08); ctx.fill(); ctx.strokeStyle = color(hue, .65); ctx.stroke();
-  for (let ray = 0; ray < 9; ray++) {
-    ctx.beginPath(); ctx.moveTo(-.65, 0);
-    ctx.quadraticCurveTo(-1.08, (ray / 8 - .5) * .6 + wiggle, -1.42, (ray / 8 - .5) * 1.1 + wiggle);
-    ctx.strokeStyle = color(hue + ray * 4, .26); ctx.stroke();
-  }
-  for (const sign of [-1, 1]) {
-    ctx.beginPath(); ctx.moveTo(-.5, sign * belly * .6);
-    ctx.quadraticCurveTo(-.55, sign * (belly + .6), .4, sign * belly * .8);
-    ctx.fillStyle = color(hue + 35, .1); ctx.fill(); ctx.strokeStyle = color(hue + 35, .6); ctx.stroke();
-    for (let ray = 0; ray < 7; ray++) {
-      const xx = -.42 + ray * .11;
-      ctx.beginPath(); ctx.moveTo(xx, sign * belly * .6); ctx.lineTo(xx - .07, sign * (belly + Math.sin(ray / 7 * Math.PI) * .27));
-      ctx.strokeStyle = color(hue + 30, .32); ctx.stroke();
-    }
-  }
-  ctx.beginPath(); ctx.moveTo(.9, 0);
-  ctx.bezierCurveTo(.45, -belly * 1.5, -.3, -belly, -.76, 0);
-  ctx.bezierCurveTo(-.3, belly, .45, belly * 1.5, .9, 0);
-  const body = ctx.createLinearGradient(0, -belly, 0, belly);
-  body.addColorStop(0, color(hue + 35, .38)); body.addColorStop(.5, color(hue, .12)); body.addColorStop(1, color(hue - 30, .3));
-  ctx.fillStyle = body; ctx.fill(); ctx.strokeStyle = color(hue, .9); ctx.stroke(); ctx.shadowBlur = 0;
-  ctx.beginPath(); ctx.moveTo(-.7, 0); ctx.quadraticCurveTo(0, -.07, .65, .02);
-  ctx.strokeStyle = color(hue + 50, .5); ctx.stroke();
-  for (let row = -1; row <= 1; row++) for (let scale = 0; scale < 6; scale++) {
-    ctx.beginPath(); ctx.arc(-.4 + scale * .145, row * belly * .42, .08, -.9, .9);
-    ctx.strokeStyle = color(hue + scale * 9, .36); ctx.lineWidth = .016; ctx.stroke();
-  }
-  ctx.beginPath(); ctx.arc(.44, -.04, .063, 0, TAU);
-  ctx.fillStyle = '#eaffff'; ctx.shadowColor = '#b7ffff'; ctx.shadowBlur = 8; ctx.fill();
-  ctx.beginPath(); ctx.arc(.46, -.04, .028, 0, TAU); ctx.fillStyle = '#071125'; ctx.fill(); ctx.restore();
+  if (Math.cos(f.angle) < 0) ctx.scale(1, -1);
+  paintFish(ctx, f.kind, hue, time * 5 + f.phase);
+  ctx.restore();
 }
 function render(dt: number) {
   ctx.fillStyle = '#030711'; ctx.fillRect(0, 0, width, height);
@@ -245,9 +196,10 @@ function render(dt: number) {
     if (mote.size > 1.5) { ctx.strokeStyle = color(palette.hues[mote.hue]!, .15); ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.lineTo(x + 4, y); ctx.moveTo(x, y - 4); ctx.lineTo(x, y + 4); ctx.stroke(); }
   }
   drawPlants();
-  drawJelly(width * .9, height * .3 + Math.sin(time * .3) * 15, width < 700 ? 15 : 23, palette.hues[2]!, 1);
-  drawJelly(width * .4, height * .68 + Math.sin(time * .3 + 2) * 18, width < 700 ? 10 : 14, palette.hues[0]!, 3);
+  const compact = width < 700;
+  paintJelly(ctx, width * (compact ? .17 : .43), height * .58, compact ? 19 : 32, palette.hues[0]!, time, 3);
   fish.forEach((f, index) => drawFish(f, index, dt));
+  paintJelly(ctx, width * (compact ? .81 : .85), height * (compact ? .36 : .32), compact ? 31 : Math.min(64, height * .083), palette.hues[2]!, time, 1);
   for (let i = foods.length - 1; i >= 0; i--) {
     const food = foods[i]!; food.life -= dt * .12; food.y += dt * 7;
     if (food.life <= 0) { foods.splice(i, 1); continue; }
