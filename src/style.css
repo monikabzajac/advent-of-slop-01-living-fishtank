@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root { color-scheme: dark; font-family: 'DM Sans', sans-serif; color: #e6f4f0; background: #030711; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid #b2f3c6; outline-offset: 5px; }
+.aquarium { position: relative; width: 100%; height: 100svh; min-height: 600px; overflow: hidden; isolation: isolate; background: #030711; }
+canvas { position: absolute; width: 100%; height: 100%; inset: 0; cursor: crosshair; }
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .045; z-index: 1; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E"); }
+.masthead { position: absolute; top: 57px; left: 4.7%; right: 4.7%; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.wordmark { display: flex; align-items: center; gap: 12px; color: #dcf4ea; font: 600 23px/1 'Space Grotesk', sans-serif; letter-spacing: -.8px; text-decoration: none; pointer-events: auto; }
+.wordmark svg { width: 38px; height: 31px; fill: none; stroke: #c1eaa6; stroke-width: 1.3; }
+.wordmark span { font: 400 12px/1 'DM Sans',sans-serif; margin: -15px 0 0 -7px; }
+.masthead-caption { font-size: 11px; letter-spacing: 2px; color: #718384; }
+.intro { position: absolute; top: 26.5%; left: 6.2%; pointer-events: none; z-index: 2; }
+.eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 2.2px; color: #b7d4be; margin: 0 0 25px; display: flex; gap: 10px; align-items: center; }
+.eyebrow span { width: 17px; height: 1px; background: #b7d4be; }
+h1 { font: 400 clamp(50px, 5.6vw, 88px)/1.02 'Space Grotesk',sans-serif; letter-spacing: -.065em; margin: 0; }
+h1 em { font: italic 400 1.08em/1 Georgia,serif; color: #c3ecac; letter-spacing: -.06em; }
+.intro-copy { color: #839697; font-size: 16px; line-height: 1.8; margin: 25px 0 0 3px; }
+.annotation { display: flex; align-items: center; gap: 5px; margin: 17px 0 0 114px; transform: rotate(-8deg); color: #8ea7a2; font: italic 15px Georgia,serif; }
+.annotation svg { width: 58px; height: 36px; fill: none; stroke: #718a80; stroke-width: 1; order: 2; }
+.water-label { position: absolute; top: 16%; left: 62%; color: #859b9d; font-size: 10px; line-height: 1.7; letter-spacing: 2px; pointer-events: none; display: flex; gap: 14px; align-items: center; }
+.orbit-mark { font-size: 30px; color: #c3ecac; }
+.depth-marker { position: absolute; top: 38%; right: 30px; writing-mode: vertical-rl; display: flex; align-items: center; gap: 16px; font-size: 10px; letter-spacing: 2px; color: #5a747b; pointer-events: none; }
+.depth-marker i { width: 1px; height: 55px; background: linear-gradient(#36535b, #bceaae); }
+.bottom-ui { position: absolute; bottom: 0; width: 100%; z-index: 3; pointer-events: none; }
+.tank-status { display: flex; align-items: center; justify-content: center; gap: 9px; color: #9fb3ac; font-size: 10px; letter-spacing: 1.6px; margin-bottom: 20px; }
+.pulse { width: 5px; height: 5px; border-radius: 50%; background: #bde8a8; box-shadow: 0 0 10px #a5f2a5; animation: breathe 3s infinite; }
+.population { color: #718887; letter-spacing: .3px; font-size: 12px; border-left: 1px solid #31423f; margin-left: 9px; padding-left: 17px; }
+.controls { display: flex; width: max-content; max-width: calc(100% - 32px); margin: 0 auto; align-items: center; gap: 4px; background: #0c151cdb; border: 1px solid #2a393e; box-shadow: 0 12px 50px #0006, inset 0 1px #ffffff04; border-radius: 16px; padding: 9px; backdrop-filter: blur(20px); pointer-events: auto; }
+.controls button { display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; color: #d3e2dd; background: none; padding: 12px 14px; border-radius: 9px; font-size: 14px; white-space: nowrap; transition: background .2s, color .2s; min-height: 44px; }
+.controls button:hover { color: #d1ffb7; background: #c5f8bb0d; }
+.controls button:active { background: #c5f8bb20; }
+.controls button svg { width: 21px; height: 21px; color: #b4c9bd; }
+.controls #feed { background: #c4eaae; color: #12231d; font-weight: 600; }
+.controls #feed:hover { background: #d5f8c3; }
+.controls #feed svg { color: #253c2c; }
+kbd { color: #6a7d71; border: 1px solid currentColor; border-radius: 4px; width: 18px; height: 18px; font: 10px/16px 'DM Sans',sans-serif; text-align: center; margin-left: 5px; opacity: .8; }
+.divider { height: 23px; width: 1px; margin: 0 7px; background: #29373c; }
+.controls .icon-button { padding: 12px 10px; }
+.controls [aria-pressed=true] { color: #caf4af; background: #c5f8bb13; }
+footer { display: flex; align-items: center; justify-content: space-between; margin: 29px 4.7% 25px; border-top: 1px solid #17282c; padding-top: 20px; color: #536f77; font-size: 10px; letter-spacing: 1.4px; }
+footer p { font: 12px/1.5 'DM Sans',sans-serif; letter-spacing: .3px; color: #7f9696; margin: 0 15px; text-align: center; }
+.is-paused .pulse { animation-play-state: paused; opacity: .5; }
+@keyframes breathe { 50% { opacity: .4; } }
+@media(min-width: 1600px) { .intro { left: 8%; } }
+@media(max-height: 740px) and (min-width: 701px) { .annotation { display: none; } .intro { top: 24%; } .masthead { top: 42px; } footer { margin-top: 21px; margin-bottom: 18px; padding-top: 16px; } .tank-status { margin-bottom: 14px; } }
+@media(max-width: 1000px) { .masthead-caption { display: none; } .intro { left: 5%; } h1 { font-size: 61px; } .depth-marker { right: 14px; } .controls button { gap: 8px; padding: 12px 10px; } kbd { display: none; } footer>span { font-size: 9px; letter-spacing: 1px; } }
+@media(max-width: 700px) {
+  .aquarium { min-height: 740px; }
+  .masthead { top: 43px; left: 24px; }
+  .wordmark { font-size: 20px; }
+  .wordmark svg { width: 31px; }
+  .intro { top: 119px; left: 26px; }
+  .eyebrow { font-size: 10px; margin-bottom: 15px; }
+  h1 { font-size: clamp(42px, 9.5vw, 65px); }
+  .intro-copy { font-size: 14px; line-height: 1.7; margin-top: 17px; }
+  .annotation, .water-label, .depth-marker { display: none; }
+  .tank-status { font-size: 9px; letter-spacing: 1px; gap: 7px; margin-bottom: 17px; }
+  .population { font-size: 10px; margin-left: 3px; padding-left: 8px; }
+  .controls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: 6px; border-radius: 13px; width: calc(100% - 32px); }
+  .controls button { font-size: 14px; gap: 6px; padding: 9px 8px; min-width: 0; }
+  .controls button svg { width: 18px; height: 18px; }
+  .controls #feed, .controls #vortex, .controls #palette { grid-column: span 3; }
+  .controls #palette { font-size: 13px; }
+  .controls .icon-button { padding: 10px; }
+  .divider { display: none; }
+  footer { margin: 17px 24px 20px; padding-top: 13px; justify-content: center; min-height: 32px; }
+  footer>span { display: none; }
+  footer p { font-size: 12px; }
+}
+@media(prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

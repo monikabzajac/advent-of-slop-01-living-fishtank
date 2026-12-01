@@ -1,32 +1,27 @@
-# My Advent of AI Slop entry
+# Oddwater
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+A psychedelic living fishtank for day 1 of [Advent of AI Slop](https://advent-of-slop.quesma.com).
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+**[Swim into the aquarium](https://monikabzajac.github.io/advent-of-slop-01-living-fishtank/)**
 
-## Publishing
+24 luminous fish, drifting jellyfish, and a spiraling cosmic reef, drawn live with Canvas 2D. Click or tap the water to drop stardust food; fish swim toward it. Stir a vortex, cycle three palettes, or turn on the quiet synthesized ambient drone.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## Controls
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+- Click/tap the water or **F**: feed the fish.
+- **V**: stir a vortex.
+- **C**: change palette.
+- **Space**: pause/resume. Buttons also work with the keyboard.
+- Speaker: opt into ambient audio. Expand: fullscreen where supported.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+Reduced-motion preferences start the tank paused. Audio starts muted. Switching tabs pauses simulation work and fades audio. Everything runs in the browser; no keys, accounts, or server needed. Google Fonts has local font fallbacks.
 
-## More
-
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## Develop
 
 ```sh
 pnpm install
-pnpm dev      # http://localhost:5173/
+pnpm dev
 pnpm build
 ```
+
+Vite + TypeScript. `pnpm build` typechecks and creates `dist/`. Every push to `main` builds and publishes through the GitHub Pages Actions workflow. See [AGENTS.md](AGENTS.md) for entry requirements.
